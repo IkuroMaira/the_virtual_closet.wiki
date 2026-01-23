@@ -28,7 +28,7 @@ Dans cet exemple on va partir de l'idée que l'on souhaite ajouter la page qui v
        component: TagsPage,
    })
 
-  function TagsPage() {
+   function TagsPage() {
      return (
          <>
              <h1>Gestion des tags</h1>
@@ -37,3 +37,4 @@ Dans cet exemple on va partir de l'idée que l'on souhaite ajouter la page qui v
    }
 
    ```
+3. On peut aller voir si l'URL `http://localhost:5173/tags` fonctionne.
