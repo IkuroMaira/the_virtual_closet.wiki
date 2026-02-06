@@ -9,7 +9,7 @@ Dans un projet la création d'une route passe par notre "module" (changer le ter
 ### Les fichiers et dossier à connaître :
 - `/routes` : notre dossier qui va regrouper tout ce qui concerne la gestion des routes de ne notre application. 
 - `__root.jsx` : ce fichier gère toutes nos routes.
-- ìndex.jsx`: ce fichier est notre page d'accueil. Il correspond à notre URL `/`.
+- `index.jsx`: ce fichier est notre page d'accueil. Il correspond à notre URL `/`.
 
 ### Notions à comprendre :
 - Le file-based routing crée automatiquement les routes à partir des fichiers dans routes/
