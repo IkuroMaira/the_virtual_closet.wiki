@@ -14,7 +14,7 @@ Dans un projet la création d'une route passe par notre "module" (changer le ter
 ### Notions à comprendre :
 - Le file-based routing crée automatiquement les routes à partir des fichiers dans routes/
 - createFileRoute définit la configuration de la route
-- __root.jsx est le layout parent, son <Outlet /> affiche le contenu des pages enfants
+- __root.jsx est le layout parent, son `<Outlet />` affiche le contenu des pages enfants
 
 ### Comment ajouter sa première route : 
 Dans cet exemple on va partir de l'idée que l'on souhaite ajouter la page qui va gérer les tags de l'utilisateur.
