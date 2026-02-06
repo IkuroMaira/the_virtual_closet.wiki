@@ -4,7 +4,7 @@ Welcome to the the_virtual_closet wiki!
 Pour une meilleure passation des sujets et aussi comme aide mémoire.
 
 ## Créer une route
-Dans une projet la création d'une route passe par notre "module" (changer le terme pour celui qui est exacte) TanTask Router.
+Dans un projet la création d'une route passe par notre "module" (changer le terme pour celui qui est exacte) TanTask Router.
 
 ### Les fichiers et dossier à connaître :
 - `/routes` : notre dossier qui va regrouper tout ce qui concerne la gestion des routes de ne notre application. 
