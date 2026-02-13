@@ -38,3 +38,7 @@ Dans cet exemple on va partir de l'idée que l'on souhaite ajouter la page qui v
 
    ```
 3. On peut aller voir si l'URL `http://localhost:5173/tags` fonctionne.
+
+# BACK
+## Créer un modèle et SQLModel
+SQLModel crée les tables exactement comme tes modèles les décrivent. Si ton modéle Users ne définit que "id", il ne créera que la colonne "id".
