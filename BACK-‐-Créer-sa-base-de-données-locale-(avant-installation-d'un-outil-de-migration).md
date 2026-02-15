@@ -21,7 +21,7 @@ Vous devriez voir `virtual_closet` dans la liste des bases de données.
  fastapi dev main.py
 ```
 
-Les tables vont se créer automatiquement sur la base de SQLModel ()
+Les tables vont se créer automatiquement sur la base de [SQLModel](https://github.com/IkuroMaira/the_virtual_closet.wiki.git).
 
 ## Architecture de connexion
 
