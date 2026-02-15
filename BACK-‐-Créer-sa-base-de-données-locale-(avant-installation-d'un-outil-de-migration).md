@@ -23,6 +23,22 @@ Vous devriez voir `virtual_closet` dans la liste des bases de données.
 
 Les tables vont se créer automatiquement sur la base de [SQLModel](https://github.com/IkuroMaira/the_virtual_closet.wiki.git).
 
+## Gestion des tables (en dev)
+
+Au premier lancement en mode `dev`, les tables sont créées automatiquement à partir des modèles SQLModel.
+
+Si vous modifiez les modèles (ajout/suppression de colonnes), les tables existantes ne sont pas mises à jour automatiquement. En attendant la mise en place d'un outil de migration, il faut :
+
+1. Supprimer les tables existantes
+```bash
+psql -d virtual_closet -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public;"
+```
+
+2. Relancer l'application pour recréer les tables
+```bash
+fastapi dev main.py
+```
+
 ## Architecture de connexion
 
 ```
