@@ -107,6 +107,8 @@ def downgrade() -> None:
 
 Ici, est indiqué ce qu'on souhaite qu'il arrive si on souhaite annuler les modifications.
 
+⚠️ Si vous créer une nouvelle table, il faut l'ajouter dans le fichier `init`: `app/models/__init/py`
+
 ## Workflow au quotidien
 
 1. git pull -> alembic upgrade head (appliquer les migrations des autres)
@@ -117,7 +119,7 @@ Ici, est indiqué ce qu'on souhaite qu'il arrive si on souhaite annuler les modi
 
 - Ne jamais modifier manuellement la BDD (ALTER TABLE, etc.), toujours passer par une migration
 - Ne jamais modifier un fichier de migration déjà pushé, en créer une nouvelle à la place
-- Si tu ajoutes un nouveau modèle (nouvelle table), pense à l'importer dans app/models/__init__.py
+- Si tu ajoutes un nouveau modèle (nouvelle table), pense à l'importer dans `app/models/__init__.py`
 
 ## Sources
 
