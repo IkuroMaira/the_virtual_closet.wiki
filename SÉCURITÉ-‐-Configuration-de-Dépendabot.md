@@ -3,7 +3,7 @@
 Afin de mettre à jour notre packages de façon automatique, on utilise Dependabot.
 Pour bien comprendre à la racine du projet on a créé un dossier .github, on a le fichier YML dédié à la configuration de Dependabot.
 
-Dans le fichier `dependabot.yml`, on cible chaque sous-dossier du projet séparement (client et server) avec la clé `directory`.
+Dans le fichier `dependabot.yml`, on cible chaque sous-dossier du projet séparément (client et server) avec la clé `directory`.
 
 ```yml
 version: 2
