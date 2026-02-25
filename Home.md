@@ -11,3 +11,6 @@ Pour une meilleure passation des sujets et aussi comme aide mémoire.
 ### [Créer sa base de données locale](https://github.com/IkuroMaira/the_virtual_closet/wiki/BACK-%E2%80%90-Cr%C3%A9er-sa-base-de-donn%C3%A9es-locale-(avant-installation-d'un-outil-de-migration))
 ### [Créer un modèle et SQLModel](https://github.com/IkuroMaira/the_virtual_closet/wiki/BACK-%E2%80%90-Cr%C3%A9er-un-mod%C3%A8le-et-SQLModel)
 ### [Utiliser les migrations avec Alembic](https://github.com/IkuroMaira/the_virtual_closet/wiki/BACK-%E2%80%90-Alembic-:-Guide-des-migrations)
+
+## SÉCURITÉ
+### Mettre en place Dependabot
