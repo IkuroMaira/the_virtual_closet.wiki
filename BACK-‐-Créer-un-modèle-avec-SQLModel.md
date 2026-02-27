@@ -38,3 +38,70 @@ class Brands(SQLModel, table=True):
 > Élément: `category: str | None` <br>
 > Explication: Champ optionnel. Le | None permet d'avoir NULL en base.
 
+> Élément: `created_at: datetime = Field(default_factory=datetime.now)` <br>
+> Explication: `default_factory` appelle la fonction `datetime.now` à chaque création d'instance. Important: on passe `datetime.now` (sans parenthèses), c'est la référence à la fonction, pas son résultat. Si on écrivait `default=datetime.now()`, la date serait figée au moment du chargement du module (= la même date pour tous les enregistrements).
+
+**Règles à retenir:**
+
+- Le nom de la classe devient le nom de la table (ex: Brands → brands).
+- Chaque attribut de la classe = une colonne dans la table.
+- `str → VARCHAR`, `int → INTEGER`, `bool → BOOLEAN`, `datetime → TIMESTAMP`.
+- Un champ sans valeur par défaut est obligatoire (`NOT NULL` en SQL).
+- Un champs avec `| None` accepte `NULL`.
+
+## Crée les schémas associés (Create / Public / Update)
+
+*Pourquoi des schémas séparés ?*
+
+Si le modèle `table=True` représente la table en BDD avec tous ces champs, les opérations Create, Update, Read et Delete ne demandent pas tous les champs. Selon les opérations, on ne veut pas exposer ou exiger les mêmes champs.
+
+> Schéma: XxxCreate <br>
+> Rôle: données attendues en entrée pour créer <br>
+> Exemple d'usage: Route POST <br>
+
+> Schéma: XxxPublic <br>
+> Rôle: Données renvoyées en sortie <br>
+> Exemple d'usage: Route GET <br>
+
+> Schéma: XxxUpdate <br>
+> Rôle: Données attendues pour modifier (tout optionnel) <br>
+> Exemple d'usage: Route PUT / PATCH <br>
+
+Ce sont des schémas Pydantic purs, ils ne créent pas de table. Ici, on fait des validations.
+
+Exemple supplémentaire:
+
+```
+# Schéma de CRÉATION (POST /tags/new_tag)
+class TagCreate(SQLModel):
+   name: str                  # obligatoire
+   color: str                 # obligatoire
+   created_at: datetime = Field(default_factory=datetime.now)
+   by_default: bool = True    # optionnel avec valeur par défaut
+   user_id: int | None = None # optionnel
+
+# Schéma de SORTIE (GET /tags/)
+class TagPublic(SQLModel):
+   id: int                    # on renvoie l'id au client
+   name: str
+   color: str
+   created_at: datetime
+   by_default: bool
+   user_id: int | None
+
+# Schéma de MISE À JOUR (PUT /tags/{id}/update)
+class TagUpdate(SQLModel):
+   name: str | None = None    # tout est optionnel car on ne modifie peut-être qu'un seul champ
+   color: str | None = None   # optionnel
+   by_default: bool | None = None # optionnel
+   user_id: int | None = None
+```
+
+**Pattern important : la séparation entrée / sortie**
+
+Client -[TagCreate]-> API -[table Tags]-> BDD
+Client <-[TagPublic]- API <-[table Tags]- BDD
+Client -[TagUpdate]-> API <-[table Tags]- BDD
+
+- TagCreate: le client ne fournit pas l'id (c'est la BDD qui le génère).
+-
