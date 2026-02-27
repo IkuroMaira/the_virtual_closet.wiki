@@ -6,6 +6,7 @@ Pour une meilleure passation des sujets et aussi comme aide mémoire.
 
 ## FRONT
 ### [Créer une route avec TanTaskRouter](https://github.com/IkuroMaira/the_virtual_closet/wiki/FRONT-%E2%80%90-Cr%C3%A9er-une-route-avec-TanTask-Router)
+### [Mettre en place un composant avec Shadcn](https://github.com/IkuroMaira/the_virtual_closet/wiki/FRONT-%E2%80%90-(WIP)-Mettre-en-place-un-composant-avec-Shadcn)
 
 ## BACK
 ### [Créer sa base de données locale](https://github.com/IkuroMaira/the_virtual_closet/wiki/BACK-%E2%80%90-Cr%C3%A9er-sa-base-de-donn%C3%A9es-locale-(avant-installation-d'un-outil-de-migration))
@@ -14,4 +15,3 @@ Pour une meilleure passation des sujets et aussi comme aide mémoire.
 
 ## SÉCURITÉ
 ### [Mettre en place Dependabot](https://github.com/IkuroMaira/the_virtual_closet/wiki/S%C3%89CURIT%C3%89-%E2%80%90-Configuration-de-D%C3%A9pendabot)
-### [Mettre en place un composant avec Shadcn](https://github.com/IkuroMaira/the_virtual_closet/wiki/FRONT-%E2%80%90-(WIP)-Mettre-en-place-un-composant-avec-Shadcn)
