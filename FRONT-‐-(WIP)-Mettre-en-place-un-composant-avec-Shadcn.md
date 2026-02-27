@@ -9,7 +9,7 @@ Le principe est d'importer les composants dans son projet. Du coup pour utiliser
 
 ## Comment mettre en place son premier composant ?
 
-Pour plus de simplicité on va utiliser le CLI. La commande clé est la suivante :
+Pour plus de simplicité on va utiliser le CLI. La commande clé est la suivante:
 
 ```
 npx shadcn@latest add [component]
@@ -21,7 +21,7 @@ _Si vous ne connaissez pas le nom exact du composant que vous voulez importer, l
 
 Après sa création, il faut chercher sur le composant sur [shadcn](https://ui.shadcn.com/docs/components). Et utiliser le composant là où on le souhaite.
 
-Exemple sur une bouton : 
+Exemple sur une bouton: 
 
 On lance la commande.
 
@@ -54,7 +54,7 @@ Si on veut toucher au CSS, il faut toucher aux variables CSS définies dans l'`i
 
 On peut aussi ajouter des variants. 
 
-Exemple : 
+Exemple: 
 
 ```
 const buttonVariants = cva(
