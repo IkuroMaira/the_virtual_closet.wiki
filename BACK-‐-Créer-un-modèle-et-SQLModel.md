@@ -24,6 +24,8 @@ class Brands(SQLModel, table=True):
    updated_at: datetime = Field(default_factory=datetime.now)
 ```
 
-**Décryptage ligne par ligne** : 
-Élément : `class Brands(SQLModel, table=True)` : 
-Explication: table=True dit à SQLModel de créer une vraie table SQL. Sans ça, c'est juste un schéma Pydantic (validation de données, pas de table).
+**Décryptage ligne par ligne :**
+ 
+Élément : `class Brands(SQLModel, table=True):`
+Explication : `table=True` dit à SQLModel de créer une vraie table SQL. Sans ça, c'est juste un schéma Pydantic (validation de données, pas de table).
+
