@@ -104,4 +104,13 @@ Client <-[TagPublic]- API <-[table Tags]- BDD
 Client -[TagUpdate]-> API <-[table Tags]- BDD
 
 - TagCreate: le client ne fournit pas l'id (c'est la BDD qui le génère).
--
+- TagPublic: le client reçoit l'id dans la réponse.
+- TagUpdate: tout est optionnel (`| None = None`) pour ne modifier que ce qu'on veut.
+
+## Comment ça s'utilise dans le router ?
+
+```
+# Extrait de tags_router.py
+@router.post("/tags/new_tag", response_model=TagPublic)
+async def create_tag(tag: TagCreate, session: Session = Depends(get_session)):
+return create_tag_in_db(tag, session)
