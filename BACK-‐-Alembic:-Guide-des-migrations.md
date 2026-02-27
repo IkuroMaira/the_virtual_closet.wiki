@@ -1,10 +1,10 @@
-# Installer Alembic : Guide des migrations
+# Installer Alembic: Guide des migrations
 
 Nous souhaitons rendre le changement des modèles plus simple. Alembic va aider à gérer toutes les modifications apportées aux classes des modèles sans avoir à supprimer la base de donnée. Alembic va générer un fichier de migration qui modifiera la base de données.
 
 ## Pré-requis
 
-  - Avoir le venv activé : source .venv/bin/activate
+  - Avoir le venv activé: source .venv/bin/activate
   - Avoir PostgreSQL lancé
   - vérifier dans son .env que DATABASE_LOCAL pointe vers la base de données (locale dans un premier temps)
   - Être dans le dossier server/
@@ -21,16 +21,16 @@ C'est la commande que tu utiliseras le plus souvent, notamment après un git pul
 
 ### Créer une nouvelle migration
 
-Après avoir modifié un modèle (ajout/suppression de champ, nouvelle table, etc.) : 
+Après avoir modifié un modèle (ajout/suppression de champ, nouvelle table, etc.): 
 
 ```bash
 alembic revision --autogenerate -m "description du changement"
 ```
 
 Un fichier est généré automatiquement dans alembic/versions/. Et les révisions proviennent des modèles. Vérifie toujours son contenu avant de l'appliquer, le flag `--autogenerate` n'est pas infaillible.
-Le flag `-m`permet comme les commits d'ajouter un message.
+Le flag `-m` permet comme les commits d'ajouter un message.
 
-Puis applique-la :
+Puis applique-la:
 
 ```bash
 alembic upgrade head
@@ -57,17 +57,17 @@ alembic downgrade -1
 ## Exemple d'application
 
 Nous souhaitons ajouter un nouveau champs (colonne) dans une table.
-Faîtes votre modification dans le modèle : 
+Faîtes votre modification dans le modèle: 
 
 ```python
-class Brands(SQLModel, table=True) :
+class Brands(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     name : str
     created_at: datetime = Field(default_factory=datetime.now)
     updated_at: datetime = Field(default_factory=datetime.now) # Champs ajouté
 ```
 
-Après vos modifications du modèle. Vous lancer la commande qui va créer le fichier de version : 
+Après vos modifications du modèle. Vous lancer la commande qui va créer le fichier de version: 
 
 ```bash
 alembic revision --autogenerate -m "change name field to be mandatory and add category column in Brands table"
@@ -83,7 +83,7 @@ depends_on: Union[str, Sequence[str], None] = None
 
 ```
 
-La fonction suivante sert à exécuter les changements dans la table (ici l'ajout d'une colonne) : 
+La fonction suivante sert à exécuter les changements dans la table (ici l'ajout d'une colonne): 
 
 ```python
 def upgrade() -> None:
@@ -95,7 +95,7 @@ def upgrade() -> None:
 
 Elle définit la modification souhaitée et appliquée à la base de données lorsqu'on exécute la migration.
 
-Cette fonction sert à l'annulation de l'action d'ajout d'une colonne : 
+Cette fonction sert à l'annulation de l'action d'ajout d'une colonne: 
 
 ```python
 def downgrade() -> None:
