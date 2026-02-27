@@ -8,9 +8,9 @@ SQLModel crée les tables exactement comme tes modèles les décrivent. Si ton m
 
 ## Créer un modèle (table de base)
 
-Un modèle table représente une table dans la base de données. Il hérite de SQLModel avec le paramètre table=True.
+Un modèle table représente une table dans la base de données. Il hérite de SQLModel avec le paramètre `table=True`.
 
-Structure de base : 
+Structure de base: 
 
 ```
 from sqlmodel import SQLModel, Field
@@ -24,8 +24,6 @@ class Brands(SQLModel, table=True):
    updated_at: datetime = Field(default_factory=datetime.now)
 ```
 
-**Décryptage ligne par ligne :**
- 
-Élément : `class Brands(SQLModel, table=True):`
-Explication : `table=True` dit à SQLModel de créer une vraie table SQL. Sans ça, c'est juste un schéma Pydantic (validation de données, pas de table).
+**Décryptage ligne par ligne:**
+
 
