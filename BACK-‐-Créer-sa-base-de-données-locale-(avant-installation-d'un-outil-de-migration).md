@@ -27,7 +27,7 @@ Les tables vont se créer automatiquement sur la base de [SQLModel](https://gith
 
 Au premier lancement en mode `dev`, les tables sont créées automatiquement à partir des modèles SQLModel.
 
-Si vous modifiez les modèles (ajout/suppression de colonnes), les tables existantes ne sont pas mises à jour automatiquement. En attendant la mise en place d'un outil de migration, il faut :
+Si vous modifiez les modèles (ajout/suppression de colonnes), les tables existantes ne sont pas mises à jour automatiquement. En attendant la mise en place d'un outil de migration, il faut:
 
 1. Supprimer les tables existantes
 ```bash
@@ -44,13 +44,13 @@ fastapi dev main.py
 ```
 database.py
 ├── ENV == 'dev'  → engine connecté à PostgreSQL local
-│   └── create_db_and_tables() : crée les tables au démarrage
+│   └── create_db_and_tables(): crée les tables au démarrage
 └── ENV == 'prod' → engine connecté à PostgreSQL Supabase
 ```
 
 ## Fonctionnement dev / prod
 
-Le projet utilise la variable d'environnement `ENV` pour déterminer l'environnement :
+Le projet utilise la variable d'environnement `ENV` pour déterminer l'environnement:
 
 | Variable | Valeur | Comportement |
 |----------|--------|--------------|
