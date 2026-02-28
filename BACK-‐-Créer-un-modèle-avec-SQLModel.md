@@ -166,4 +166,8 @@ status: StatusEnum
 
 Quand un client envoie {"category": "chaussettes"}, Pydantic rejette la requête automatiquement car "chaussettes" n'est pas dans CategoryEnum. Seuls les termes définis dans l'enum sont acceptés.
 
-Pour retrouver, modifier ou ajouter des Enums, il faut aller dans le dossier `app/enums`. Les Enums qui ne touchent que les vêtements sont dans `app/enums/clothes.py` (allez voir la documentation sur les Enums).
+Pour retrouver, modifier ou ajouter des Enums, il faut aller dans le dossier `app/enums`. Les Enums qui ne touchent que les vêtements sont dans `app/enums/clothes.py` (allez voir la documentation sur les Enums). ⚠️ Et il faut les exporter via `app/enums/__init__.py` et l'importer dans le modèle voulu.
+
+## Définir les relations entre les modèles
+
+Les fameuses Foreign key, une foreign key crée un lien entre deux table.
