@@ -144,4 +144,26 @@ class NoteEnum(int, Enum):
 **Décryptage:**
 
 > Élement: `(str, Enum)` <br>
-> Explication: L'enum hérite à la fois de `str` et `Enum`. Ça veut dire que chaque valeur se comporte comme un string. C'est nécessaire pour que SQLModel/Pydantic puisse sérialiser en JSON
+> Explication: L'enum hérite à la fois de `str` et `Enum`. Ça veut dire que chaque valeur se comporte comme un string. C'est nécessaire pour que SQLModel/Pydantic puisse sérialiser en JSON.
+
+> Élément: `(int, Enum)` <br>
+> Explication: Même principe mais les valeurs sont des entiers.
+
+> Élément: `tops = "tops"`
+> Explication: Le nom (tops) est ce qu'on utilise dans le code Python. La valeur ("tops") est ce qui est stocké en BDD et envoyé/reçu en JSON.
+
+### Utilisation dans un modèle
+
+```
+from app.enums import CategoryEnum, SizeEnum, StatusEnum
+
+class Clothes(SQLModel, table=True):
+category: CategoryEnum # Seules valeurs de l'enum sont acceptées
+size: SizeEnum
+status: StatusEnum
+# ...
+```
+
+Quand un client envoie {"category": "chaussettes"}, Pydantic rejette la requête automatiquement car "chaussettes" n'est pas dans CategoryEnum. Seuls les termes définis dans l'enum sont acceptés.
+
+Pour retrouver, modifier ou ajouter des Enums, il faut aller dans le dossier `app/enums`. Les Enums qui ne touchent que les vêtements sont dans `app/enums/clothes.py` (allez voir la documentation sur les Enums).
