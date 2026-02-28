@@ -114,3 +114,34 @@ Client -[TagUpdate]-> API <-[table Tags]- BDD
 @router.post("/tags/new_tag", response_model=TagPublic)
 async def create_tag(tag: TagCreate, session: Session = Depends(get_session)):
 return create_tag_in_db(tag, session)
+```
+
+FastAPI utilise TagCreate pour valider la requête et TagPublic (via response_model) pour formater la réponse.
+
+## Utiliser les Enums
+
+### Qu'est ce qu'un Enum ?
+
+Les Enums donne à un champs une liste de valeurs autorisées. Au lieu d'accepter n'importe quel string, on définit les valeurs valides (ici des catégories valides).
+
+Exemple d'Enums:
+```
+# Enum texte : la valeur stockée en BDD est un string
+class CategoryEnum(str, Enum):
+   tops = "tops"
+   shirts = "shirts"
+   dress = "dress"
+   # ...
+
+# Enum numérique : la valeur stockée en BDD est un entier
+class NoteEnum(int, Enum):
+   one = 1
+   two = 2
+   three = 3
+   # ... jusqu'à five = 5
+```
+
+**Décryptage:**
+
+> Élement: `(str, Enum)` <br>
+> Explication: L'enum hérite à la fois de `str` et `Enum`. Ça veut dire que chaque valeur se comporte comme un string. C'est nécessaire pour que SQLModel/Pydantic puisse sérialiser en JSON
