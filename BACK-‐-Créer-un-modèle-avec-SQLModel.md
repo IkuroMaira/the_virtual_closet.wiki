@@ -171,3 +171,46 @@ Pour retrouver, modifier ou ajouter des Enums, il faut aller dans le dossier `ap
 ## Définir les relations entre les modèles
 
 Les fameuses Foreign key, une foreign key crée un lien entre deux table.
+
+```
+class Clothes(SQLModel, table=True):
+   # ...
+      brand_id: int | None = Field(default=None, foreign_key="brands.id")
+      user_id: int | None = Field(default=None, foreign_key="users.id")
+```
+
+| Élément | Explication |
+| --- | --- |
+| `foreign_key="brands.id"` | Cette colonne référence la colonne id de la table brands. On utilise le nom de la table (minuscules), pas le nom de la classe.|
+| `int OR None = None` | Le lien est optionnel : un vêtement peut ne pas avoir de marque. |
+
+**Relations existantes dans le projet**
+
+Users (1) ──── (N) Clothes    → un user a plusieurs vêtements
+Users (1) ──── (N) Tags       → un user a plusieurs tags
+Brands (1) ──── (N) Clothes   → une marque a plusieurs vêtements
+
+Les Relationships (pas encore dans le projet, mais utile à connaître)
+
+Les foreign keys suffisent pour les requêtes SQL, mais Relationship() permet de naviguer entre les objets Python directement.
+
+Exemple: relation One-to-Many (Users → Clothes)
+
+```
+from sqlmodel import SQLModel, Field, Relationship
+
+class Users(SQLModel, table=True):
+   id: int | None = Field(default=None, primary_key=True)
+   pseudo: str
+   # ...
+
+   # Relationship : accéder aux vêtements depuis un user
+   clothes: list["Clothes"] = Relationship(back_populates="user")
+
+class Clothes(SQLModel, table=True):
+   id: int | None = Field(default=None, primary_key=True)
+   user_id: int | None = Field(default=None, foreign_key="users.id")
+   # ...
+
+   # Relationship inverse : accéder au user depuis un vêtement
+   user: Users | None = Relationship(back_populates="clothes")
