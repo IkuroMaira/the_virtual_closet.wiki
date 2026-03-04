@@ -214,3 +214,38 @@ class Clothes(SQLModel, table=True):
 
    # Relationship inverse : accéder au user depuis un vêtement
    user: Users | None = Relationship(back_populates="clothes")
+```
+
+Ce que ça permet :
+
+```
+# Sans Relationship : il faut faire une requête séparée
+user = session.get(Users, 1)
+clothes = session.exec(select(Clothes).where(Clothes.user_id == user.id)).all()
+
+# Avec Relationship : accès direct via l'attribut
+user = session.get(Users, 1)
+clothes = user.clothes  # SQLModel fait la requête automatiquement
+```
+
+**back_populates expliqué**
+
+back_populates connecte les deux côtés de la relation:
+  - Sur Users: clothes: list["Clothes"] = Relationship(back_populates="user") → "mon attribut clothes est lié à l'attribut user de la classe Clothes"
+  - Sur Clothes: user: Users | None = Relationship(back_populates="clothes") → "mon attribut user est lié à l'attribut clothes de la classe Users"
+
+Les deux back_populates doivent se référencer mutuellement.
+
+**Exemple : relation Many-to-Many (Clothes ↔ Tags)**
+
+Pour une relation Many-to-Many, il faut une table de liaison (aussi appelée table d'association):
+
+```
+# Table de liaison (pas de logique métier, juste les deux FK)
+class ClothesTagsLink(SQLModel, table=True):
+   clothe_id: int | None = Field(default=None, foreign_key="clothes.id", primary_key=True)
+   tag_id: int | None = Field(default=None, foreign_key="tags.id", primary_key=True)
+
+class Clothes(SQLModel, table=True):
+```
+
