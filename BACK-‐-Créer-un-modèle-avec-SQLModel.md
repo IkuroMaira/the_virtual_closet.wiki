@@ -396,3 +396,14 @@ target_metadata = SQLModel.metadata  # ← Alembic compare cette metadata avec l
 **Si on oublie d'importer un modèle**, Alembic ne le verra pas et ne générera pas de migration pour lui.
 
 #### Workflow typique
+
+1. Modifier un modèle Python (ex: ajouter un champ à Clothes)
+2. alembic revision --autogenerate -m "Add color field to clothes"
+3. Vérifier le fichier généré dans alembic/versions/
+4. alembic upgrade head
+
+**Exemple concret du projet**
+
+Le projet a deux migrations :
+- f0575bcd67ca — Migration initiale
+- ebb637ee0b6c — Ajout de la colonne category à la table brands
