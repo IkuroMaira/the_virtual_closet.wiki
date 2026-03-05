@@ -328,3 +328,71 @@ def update_item(clothe_updated: ClotheUpdate, session: Session, item_id: int):
 | `clothe_updated.model_dump(exclude_unset=True)` | Convertit le schéma en dictionnaire, en **excluant les champs non fournis**. Si le client n'a envoyé que `{"name": "nouveau nom"}`, seul `name` sera dans le dict. |
 | `.sqlmodel_update(dict)` | Met à jour les attributs de l'objet avec les valeurs du dictionnaire. Les champs absents du dict ne sont pas modifiés. |
 
+### Supprimer (Delete)
+
+```
+def delete_item(session: Session, item_id: int):
+      clothe = session.exec(
+          select(Clothes).where(Clothes.id == item_id)
+      ).one()                   # .one() lève une erreur si l'élément n'existe pas
+      session.delete(clothe)    # Marque l'objet pour suppression
+      session.commit()          # Exécute le DELETE en BDD
+      return {"deleted": clothe.name}
+
+La Session comme dépendance FastAPI
+
+# Dans database.py
+def get_session():
+    with Session(engine) as session:
+        yield session
+
+# Dans un router
+@router.get("/clothes/")
+async def get_all_clothes(session: Session = Depends(get_session)):
+    # session est automatiquement créée et fermée par FastAPI
+    return get_all_clothes_from_db(session)
+```
+
+Depends(get_session) dit à FastAPI : "avant d'appeler cette route, crée une session. Après la réponse, ferme-la automatiquement."
+
+### Migrations Alembic
+
+#### Pourquoi Alembic ?
+
+`SQLModel.metadata.create_all(engine)` crée les tables **si elles n'existent pas**, mais ne gère pas les **modifications** (ajouter une colonne, changer un type, etc.). Alembic suit les changements de schéma au fil du temps, comme Git suit les changements de code.
+
+#### Commandes essentielles
+
+```
+# Depuis le dossier server/
+
+# 1. Générer une migration après avoir modifié un modèle
+alembic revision --autogenerate -m "Description du changement"
+
+# 2. Appliquer les migrations en attente
+alembic upgrade head
+
+# 3. Revenir en arrière d'une migration
+alembic downgrade -1
+
+# 4. Voir l'état actuel
+alembic current
+
+# 5. Voir l'historique des migrations
+alembic history
+```
+
+#### Point critique: importer les modèles dans `env.py`
+
+Pour que `--autogenerate` détecte les changements dans les modèles, Alembic doit connaître ces modèles. C'est fait dans `server/alembic/env.py`:
+
+```
+from sqlmodel import SQLModel
+from app.models import *    # ← Importe TOUS les modèles
+
+target_metadata = SQLModel.metadata  # ← Alembic compare cette metadata avec la BDD
+```
+
+**Si on oublie d'importer un modèle**, Alembic ne le verra pas et ne générera pas de migration pour lui.
+
+#### Workflow typique
