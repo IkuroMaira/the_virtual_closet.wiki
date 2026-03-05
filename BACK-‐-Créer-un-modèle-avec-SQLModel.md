@@ -184,7 +184,7 @@ class Clothes(SQLModel, table=True):
 | `foreign_key="brands.id"` | Cette colonne référence la colonne id de la table brands. On utilise le nom de la table (minuscules), pas le nom de la classe.|
 | `int OR None = None` | Le lien est optionnel : un vêtement peut ne pas avoir de marque. |
 
-**Relations existantes dans le projet**
+### Relations existantes dans le projet
 
 Users (1) ──── (N) Clothes    → un user a plusieurs vêtements
 Users (1) ──── (N) Tags       → un user a plusieurs tags
@@ -228,7 +228,7 @@ user = session.get(Users, 1)
 clothes = user.clothes  # SQLModel fait la requête automatiquement
 ```
 
-**back_populates expliqué**
+### back_populates expliqué
 
 back_populates connecte les deux côtés de la relation:
   - Sur Users: clothes: list["Clothes"] = Relationship(back_populates="user") → "mon attribut clothes est lié à l'attribut user de la classe Clothes"
@@ -247,5 +247,37 @@ class ClothesTagsLink(SQLModel, table=True):
    tag_id: int | None = Field(default=None, foreign_key="tags.id", primary_key=True)
 
 class Clothes(SQLModel, table=True):
+   id: int | None = Field(default=None, primary_key=True)
+   # ...
+   tags: list["Tags"] = Relationship(back_populates="clothes", link_model=ClothesTagsLink)
+
+class Tags(SQLModel, table=True):
+   id: int | None = Field(default=None, primary_key=True)
+   # ...
+   clothes: list["Clothes"] = Relationship(back_populates="tags", link_model=ClothesTagsLink)
 ```
 
+Le link_model=ClothesTagsLink dit à SQLModel d'utiliser la table de liaison pour résoudre la relation.
+
+## Opérations CRUD avec Session
+
+La Session est le lien entre Python et la base de données. Toutes les opérations passent par elle.
+
+### Créer (Create)
+
+```
+# Extrait de clothes_repository.py
+def create_item(clothe_data: ClotheCreate, session: Session):
+   clothe = Clothes.model_validate(clothe_data)  # Convertit le schéma → modèle table
+   session.add(clothe)       # Ajoute l'objet à la session (pas encore en BDD)
+   session.commit()          # Écrit en BDD (INSERT INTO...)
+   session.refresh(clothe)   # Recharge l'objet depuis la BDD (pour récupérer l'id généré)
+   return clothe
+```
+
+| Méthode | Ce qu'elle fait |
+| --- | --- |
+| `Clothes.model_validate(clothe_data)`| Crée une instance de Clothes à partir des données du schéma ClotheCreate. Valide les types au passage. |
+| `session.add(clothe)` | Met l'objet dans la file d'attente de la session. Rien n'est envoyé à la BDD encore. |
+| `session.commit()` | Envoie toutes les modifications en attente à la BDD. C'est là que le INSERT SQL est exécuté. |
+| `session.refresh(clothe)`| Recharge l'objet depuis la BDD. Après le commit, l'id a été généré par la BDD, refresh le récupère. |
