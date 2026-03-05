@@ -143,14 +143,11 @@ class NoteEnum(int, Enum):
 
 **Décryptage:**
 
-> Élement: `(str, Enum)` <br>
-> Explication: L'enum hérite à la fois de `str` et `Enum`. Ça veut dire que chaque valeur se comporte comme un string. C'est nécessaire pour que SQLModel/Pydantic puisse sérialiser en JSON.
-
-> Élément: `(int, Enum)` <br>
-> Explication: Même principe mais les valeurs sont des entiers.
-
-> Élément: `tops = "tops"`
-> Explication: Le nom (tops) est ce qu'on utilise dans le code Python. La valeur ("tops") est ce qui est stocké en BDD et envoyé/reçu en JSON.
+| Élement | Explication |
+| --- | --- |
+| `(str, Enum)` | L'enum hérite à la fois de `str` et `Enum`. Ça veut dire que chaque valeur se comporte comme un string. C'est nécessaire pour que SQLModel/Pydantic puisse sérialiser en JSON. |
+| `(int, Enum)` | Même principe mais les valeurs sont des entiers. |
+| `tops = "tops"` | Le nom (tops) est ce qu'on utilise dans le code Python. La valeur ("tops") est ce qui est stocké en BDD et envoyé/reçu en JSON. |
 
 ### Utilisation dans un modèle
 
@@ -281,3 +278,53 @@ def create_item(clothe_data: ClotheCreate, session: Session):
 | `session.add(clothe)` | Met l'objet dans la file d'attente de la session. Rien n'est envoyé à la BDD encore. |
 | `session.commit()` | Envoie toutes les modifications en attente à la BDD. C'est là que le INSERT SQL est exécuté. |
 | `session.refresh(clothe)`| Recharge l'objet depuis la BDD. Après le commit, l'id a été généré par la BDD, refresh le récupère. |
+
+### Lire (Read)
+
+```
+# Lire tous les éléments
+def get_all_clothes(session: Session):
+   clothes = session.exec(select(Clothes)).all()
+   return clothes
+
+# Lire un élément par ID (méthode 1 : avec select)
+def get_item(session: Session, item_id: int):
+   clothe = session.exec(
+          select(Clothes).where(Clothes.id == item_id)
+      ).first()
+   return clothe
+
+# Lire un élément par ID (méthode 2 : avec get — utilisé dans update)
+clothe = session.get(Clothes, item_id)
+```
+
+| Méthode | Ce qu'elle fait |
+| --- | --- |
+| `select(Clothes)` | Construit une requête `SELECT * FROM clothes`. |
+| `.where(Clothes.id == item_id)` | Ajoute un filtre `WHERE id = ?`. |
+| `session.exec(...)`| Exécute la requête SQL. |
+| `.all()` | Retourne tous les résultats sous forme de liste. |
+| `.first()`| Retourne le premier résultat ou None si aucun. |
+| `.one()` | Retourne exactement un résultat. Lève une erreur s'il y en a 0 ou plus de 1. |
+| `session.get(Clothes, id)` | Raccourci pour récupérer par clé primaire. Plus simple que select + where. |
+
+### Mettre à jour (Update)
+
+```
+def update_item(clothe_updated: ClotheUpdate, session: Session, item_id: int):
+      clothe_db = session.get(Clothes, item_id)        # Récupère l'objet existant
+      if clothe_db:
+          clothe_db.sqlmodel_update(                   # Met à jour seulement les champs fournis
+              clothe_updated.model_dump(exclude_unset=True)
+          )
+          session.add(clothe_db)                       # Marque comme modifié
+          session.commit()                             # Écrit en BDD (UPDATE...)
+          session.refresh(clothe_db)                   # Recharge les données fraîches
+      return clothe_db
+```
+
+| Méthode | Ce qu'elle fait |
+| --- | --- |
+| `clothe_updated.model_dump(exclude_unset=True)` | Convertit le schéma en dictionnaire, en **excluant les champs non fournis**. Si le client n'a envoyé que `{"name": "nouveau nom"}`, seul `name` sera dans le dict. |
+| `.sqlmodel_update(dict)` | Met à jour les attributs de l'objet avec les valeurs du dictionnaire. Les champs absents du dict ne sont pas modifiés. |
+
