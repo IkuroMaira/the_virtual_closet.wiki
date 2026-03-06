@@ -21,22 +21,24 @@ Vous devriez voir `virtual_closet` dans la liste des bases de données.
  fastapi dev main.py
 ```
 
-Les tables vont se créer automatiquement sur la base de [SQLModel](https://github.com/IkuroMaira/the_virtual_closet.wiki.git).
+Précédemment: ~~Les tables vont se créer automatiquement sur la base de [SQLModel](https://github.com/IkuroMaira/the_virtual_closet.wiki.git).~~
+
+Pour créer les tables dans la base de données locale, utiliser [Alembic](https://github.com/IkuroMaira/the_virtual_closet/wiki/BACK-%E2%80%90-Alembic:-Guide-des-migrations):
+```
+alembic upgrade head
+```
+
+Les tables vont se créer automatiquement grâce au fichier de migration: `f59dc9a46ba2_create_all_tables.py`. 
 
 ## Gestion des tables (en dev)
 
 Au premier lancement en mode `dev`, les tables sont créées automatiquement à partir des modèles SQLModel.
 
-Si vous modifiez les modèles (ajout/suppression de colonnes), les tables existantes ne sont pas mises à jour automatiquement. En attendant la mise en place d'un outil de migration, il faut:
+En cas de problème avec la base de données locale, voici quelques commandes utiles.
 
-1. Supprimer les tables existantes
+Supprimer les tables existantes
 ```bash
 psql -d virtual_closet -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public;"
-```
-
-2. Relancer l'application pour recréer les tables
-```bash
-fastapi dev main.py
 ```
 
 ## Architecture de connexion
@@ -44,7 +46,7 @@ fastapi dev main.py
 ```
 database.py
 ├── ENV == 'dev'  → engine connecté à PostgreSQL local
-│   └── create_db_and_tables(): crée les tables au démarrage
+│ 
 └── ENV == 'prod' → engine connecté à PostgreSQL Supabase
 ```
 
@@ -54,7 +56,7 @@ Le projet utilise la variable d'environnement `ENV` pour déterminer l'environne
 
 | Variable | Valeur | Comportement |
 |----------|--------|--------------|
-| `ENV`    | `dev`  | Connexion à PostgreSQL local, création automatique des tables au démarrage |
+| `ENV`    | `dev`  | Connexion à PostgreSQL local (pour créer les tables où les mettre à jour utiliser Alembic) |
 | `ENV`    | `prod` | Connexion à PostgreSQL Supabase, les tables existent déjà |
 
 > Le SDK Supabase n'est pas utilisé. La connexion à Supabase se fait directement via l'URL PostgreSQL, comme pour la base locale.
