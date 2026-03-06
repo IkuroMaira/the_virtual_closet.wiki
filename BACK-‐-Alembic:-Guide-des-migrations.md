@@ -4,7 +4,7 @@ Nous souhaitons rendre le changement des modèles plus simple. Alembic va aider 
 
 ## Pré-requis
 
-  - Avoir le venv activé: source .venv/bin/activate, il va créer les bases de données en amont d'Alembic
+  - Avoir le venv activé: source .venv/bin/activate
   - Avoir PostgreSQL lancé
   - vérifier dans son .env que DATABASE_LOCAL pointe vers la base de données (locale dans un premier temps)
   - Être dans le dossier server/
