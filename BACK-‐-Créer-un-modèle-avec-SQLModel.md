@@ -11,7 +11,6 @@ SQLModel crée les tables exactement comme tes modèles les décrivent. Si ton m
 Un modèle table représente une table dans la base de données. Il hérite de SQLModel avec le paramètre `table=True`.
 
 Structure de base: 
-
 ```
 from sqlmodel import SQLModel, Field
 from datetime import datetime
@@ -70,7 +69,6 @@ Si le modèle `table=True` représente la table en BDD avec tous ces champs, les
 Ce sont des schémas Pydantic purs, ils ne créent pas de table. Ici, on fait des validations.
 
 Exemple supplémentaire:
-
 ```
 # Schéma de CRÉATION (POST /tags/new_tag)
 class TagCreate(SQLModel):
@@ -168,7 +166,6 @@ Pour retrouver, modifier ou ajouter des Enums, il faut aller dans le dossier `ap
 ## Définir les relations entre les modèles
 
 Les fameuses Foreign key, une foreign key crée un lien entre deux table.
-
 ```
 class Clothes(SQLModel, table=True):
    # ...
@@ -192,7 +189,6 @@ Les Relationships (pas encore dans le projet, mais utile à connaître)
 Les foreign keys suffisent pour les requêtes SQL, mais Relationship() permet de naviguer entre les objets Python directement.
 
 Exemple: relation One-to-Many (Users → Clothes)
-
 ```
 from sqlmodel import SQLModel, Field, Relationship
 
@@ -214,7 +210,6 @@ class Clothes(SQLModel, table=True):
 ```
 
 Ce que ça permet :
-
 ```
 # Sans Relationship : il faut faire une requête séparée
 user = session.get(Users, 1)
@@ -385,7 +380,6 @@ alembic history
 #### Point critique: importer les modèles dans `env.py`
 
 Pour que `--autogenerate` détecte les changements dans les modèles, Alembic doit connaître ces modèles. C'est fait dans `server/alembic/env.py`:
-
 ```
 from sqlmodel import SQLModel
 from app.models import *    # ← Importe TOUS les modèles
