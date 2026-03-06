@@ -22,7 +22,6 @@ C'est la commande que tu utiliseras le plus souvent, notamment après un git pul
 ### Créer une nouvelle migration
 
 Après avoir modifié un modèle (ajout/suppression de champ, nouvelle table, etc.): 
-
 ```bash
 alembic revision --autogenerate -m "description du changement"
 ```
@@ -31,7 +30,6 @@ Un fichier est généré automatiquement dans alembic/versions/. Et les révisio
 Le flag `-m` permet comme les commits d'ajouter un message.
 
 Puis applique-la:
-
 ```bash
 alembic upgrade head
 ```
@@ -68,13 +66,11 @@ class Brands(SQLModel, table=True):
 ```
 
 Après vos modifications du modèle. Vous lancer la commande qui va créer le fichier de version: 
-
 ```bash
 alembic revision --autogenerate -m "change name field to be mandatory and add category column in Brands table"
 ```
 
 On peut constater qu'un fichier de version s'est créer dans `alembic/versions`. Le fichier possède un identifiant.
-
 ```python
 revision: str = 'ebb637ee0b6c'
 down_revision: Union[str, Sequence[str], None] = 'f0575bcd67ca' # Si c'est None c'est le fichier de migration initial
@@ -84,7 +80,6 @@ depends_on: Union[str, Sequence[str], None] = None
 ```
 
 La fonction suivante sert à exécuter les changements dans la table (ici l'ajout d'une colonne): 
-
 ```python
 def upgrade() -> None:
     """Upgrade schema."""
@@ -96,7 +91,6 @@ def upgrade() -> None:
 Elle définit la modification souhaitée et appliquée à la base de données lorsqu'on exécute la migration.
 
 Cette fonction sert à l'annulation de l'action d'ajout d'une colonne: 
-
 ```python
 def downgrade() -> None:
     """Downgrade schema."""
