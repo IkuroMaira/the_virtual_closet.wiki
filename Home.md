@@ -15,3 +15,6 @@ Pour une meilleure passation des sujets et aussi comme aide mémoire.
 
 ## SÉCURITÉ
 ### [Mettre en place Dependabot](https://github.com/IkuroMaira/the_virtual_closet/wiki/S%C3%89CURIT%C3%89-%E2%80%90-Configuration-de-D%C3%A9pendabot)
+
+## ARCHITECTURE
+###
