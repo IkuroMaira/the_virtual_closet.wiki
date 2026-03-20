@@ -11,7 +11,6 @@ Dans une app React, on sépare le code qui **affiche** les données du code qui 
 C'est une chaîne de responsabilité où chaque couche a **un seul rôle**:
 
 | Couche | Rôle | Analogie |
-| --- | ––– | --- |
 | **Service** | Communiquer avec le backend | Le téléphone qui appelle le fournisseur |
 | **Hook** | Gérer l'état et la logique | Le gestionnaire de stock qui décide quoi faire des données |
 | **Composant** | Afficher à l'écran | La vitrine du magasin |
