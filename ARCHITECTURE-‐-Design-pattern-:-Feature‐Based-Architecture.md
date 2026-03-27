@@ -21,3 +21,14 @@ src/
 ```
 
 L'avantage : quand tu travailles sur une feature, tout est au même endroit. Tu n'as pas à chercher dans 5 dossiers différents.
+
+## Distinction entre les dossiers:
+
+| Dossier | Rôle |
+| --- | --- |
+| components | Petits morceaux réutilisables : ClothingCard |
+| hooks | Logique métier extraite : useClothes |
+| context | État partagé entre components : ClothesContext |
+| views | Pages entières composées de components : ex. WardrobeView, ClothingDetail |
+
+Une view est ce qui correspond à une route — elle orchestre plusieurs components sans contenir de logique métier propre. Tes routes appellent une view, la view assemble des components.
