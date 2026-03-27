@@ -359,7 +359,7 @@ console.log(data)  // Vérifier dans l'onglet Console du navigateur
 ### Fichiers impliqués (dans l'ordre d'appel)
 
 ```
-client/src/features/wardrobe/components/WardrobeView.jsx  ← monte le composant
+client/src/features/wardrobe/views/WardrobeView.jsx  ← monte le composant
 client/src/features/wardrobe/hooks/useClothes.js            ← gère le state
 client/src/shared/services/clothes_api.jsx                  ← appelle le backend
 server/app/routers/clothes_router.py                        ← reçoit la requête
