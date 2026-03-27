@@ -6,6 +6,8 @@
 
 SQLModel crée les tables exactement comme tes modèles les décrivent. Si ton modèle Users ne définit que "id", il ne créera que la colonne "id". Ce qui veut dire que dans ta base de données tu n'auras que le champs id (du moins à la création de la base de données à partir de nos modèles).
 
+⚠️ Lorsqu'on ajoute ou modifie un table, on doit faire appelle à Alembic (voir la dernière section: [Migrations avec Alembic](#migrations-avec-alembic)) !
+
 ## Créer un modèle (table de base)
 
 Un modèle table représente une table dans la base de données. Il hérite de SQLModel avec le paramètre `table=True`.
@@ -350,7 +352,7 @@ async def get_all_clothes(session: Session = Depends(get_session)):
 
 Depends(get_session) dit à FastAPI : "avant d'appeler cette route, crée une session. Après la réponse, ferme-la automatiquement."
 
-### Migrations Alembic
+### Migrations avec Alembic
 
 #### Pourquoi Alembic ?
 
