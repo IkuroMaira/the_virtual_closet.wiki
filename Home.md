@@ -18,4 +18,5 @@ Pour une meilleure passation des sujets et aussi comme aide mémoire.
 ### [Mettre en place Dependabot](https://github.com/IkuroMaira/the_virtual_closet/wiki/S%C3%89CURIT%C3%89-%E2%80%90-Configuration-de-D%C3%A9pendabot)
 
 ## ARCHITECTURE
-###
+### [Services API dans React](https://github.com/IkuroMaira/the_virtual_closet/wiki/ARCHITECTURE-%E2%80%90-services-API-dans-React)
+### [Design pattern : Feature-Based Architecture](https://github.com/IkuroMaira/the_virtual_closet/wiki/ARCHITECTURE-%E2%80%90-Design-pattern-:-Feature%E2%80%90Based-Architecture)
