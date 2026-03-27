@@ -392,9 +392,9 @@ target_metadata = SQLModel.metadata  # ← Alembic compare cette metadata avec l
 #### Workflow typique
 
 1. Modifier un modèle Python (ex: ajouter un champ à Clothes)
-2. alembic revision --autogenerate -m "Add color field to clothes"
+2. `alembic revision --autogenerate -m "Add color field to clothes"`
 3. Vérifier le fichier généré dans alembic/versions/
-4. alembic upgrade head
+4. `alembic upgrade head`
 
 **Exemple concret du projet**
 
