@@ -32,3 +32,31 @@ Dans cet exemple on va partir de l'idée que l'on souhaite ajouter la page qui v
    }
    ```
 3. On peut aller voir si l'URL `http://localhost:5173/tags` fonctionne.
+
+## Créer une route dynamique
+
+Créer une route avec un paramètre qui peut changer (exemple un id).
+
+
+Créé le fichier avec `$` au début du nom du fichier. Ici `$id`. On mettant le fichier dans le dossier `routes/clothes/` TanStack détecte que l'url sera `clothes/$id`:
+```javascript
+// src/routes/clothes/$id.jsx est créé autmatique par Vite et TanStack Router
+// Le nom du fichier va déterminer ce qu'on mettra dans 'createFileRoute()'
+
+import { createFileRoute } from '@tanstack/react-router'
+import ClothingDetailView from "@/features/wardrobe/views/ClothingDetailView.jsx";
+
+export const Route = createFileRoute('/clothes/$id')({ # Vérifier que c'est le même nom que le nom du fichier
+  component: ClothingDetail,
+})
+
+function ClothingDetail() {
+    const { id } = Route.useParams() // La constante doit avoir le même nom que les paramètres
+  return (
+      <>
+          <h2>TEST: { id }</h2> {/* On peut appeler la constante pour la faire afficher */}
+          <ClothingDetailView />
+      </>
+  )
+}
+```
