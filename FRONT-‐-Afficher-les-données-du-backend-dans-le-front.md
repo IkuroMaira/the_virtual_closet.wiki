@@ -27,7 +27,7 @@ Service API  →  Backend  →  Réponse  →  Service API  →  Hook  →  Comp
 | **Service API** | `shared/services/clothes_api.jsx` | Envoyer les requêtes HTTP au backend |
 | **Backend** | `server/app/routers/clothes_router.py` | Traiter la requête et interroger la BDD |
 | **Hook** | `features/wardrobe/hooks/useClothes.js` | Appeler le service et gérer le state React |
-| **Composant** | `features/wardrobe/components/ClothesDisplay.jsx` | Afficher les données à l'écran |
+| **Composant** | `features/wardrobe/components/ClothingCard.jsx` | Afficher les données à l'écran |
 
 **Pourquoi cette séparation ?**
 - Si on change de backend, on modifie **seulement** le service API
@@ -276,7 +276,7 @@ React exige une `key` unique sur chaque élément d'une liste pour savoir lequel
 Les props permettent de passer des données d'un composant parent à un composant enfant :
 
 ```jsx
-// Parent (ClothesDisplay) — passe la donnée
+// Parent (WardrobeView) — passe la donnée
 <ClothingCard clothe={clothe} />
 
 // Enfant (ClothingCard) — reçoit la donnée
@@ -329,7 +329,7 @@ console.log(data)  // Vérifier dans l'onglet Console du navigateur
 ## 9. Récapitulatif du flux complet
 
 ```
-1. Le composant ClothesDisplay se monte
+1. Le composant WardrobeView se monte
           ↓
 2. useEffect appelle fetchClothes()
           ↓
@@ -351,7 +351,7 @@ console.log(data)  // Vérifier dans l'onglet Console du navigateur
           ↓
 11. setClothes(data) met à jour le state React
           ↓
-12. React re-rend ClothesDisplay avec les nouvelles données
+12. React re-rend WardrobeView avec les nouvelles données
           ↓
 13. .map() crée un ClothingCard pour chaque vêtement
 ```
@@ -359,7 +359,7 @@ console.log(data)  // Vérifier dans l'onglet Console du navigateur
 ### Fichiers impliqués (dans l'ordre d'appel)
 
 ```
-client/src/features/wardrobe/components/ClothesDisplay.jsx  ← monte le composant
+client/src/features/wardrobe/components/WardrobeView.jsx  ← monte le composant
 client/src/features/wardrobe/hooks/useClothes.js            ← gère le state
 client/src/shared/services/clothes_api.jsx                  ← appelle le backend
 server/app/routers/clothes_router.py                        ← reçoit la requête
