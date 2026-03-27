@@ -5,7 +5,7 @@ Pour une meilleure passation des sujets et aussi comme aide mémoire.
 # SOMMAIRE
 
 ## FRONT
-### [Créer une route avec TanTaskRouter](https://github.com/IkuroMaira/the_virtual_closet/wiki/FRONT-%E2%80%90-Cr%C3%A9er-une-route-avec-TanTask-Router)
+### [Créer une route avec TanStask Router](https://github.com/IkuroMaira/the_virtual_closet/wiki/FRONT-%E2%80%90-Cr%C3%A9er-une-route-avec-TanStask-Router)
 ### [Mettre en place un composant avec Shadcn](https://github.com/IkuroMaira/the_virtual_closet/wiki/FRONT-%E2%80%90-(WIP)-Mettre-en-place-un-composant-avec-Shadcn)
 ### [Afficher les données du backend dans le front](https://github.com/IkuroMaira/the_virtual_closet/wiki/FRONT-%E2%80%90-Afficher-les-donn%C3%A9es-du-backend-dans-le-front)
 
