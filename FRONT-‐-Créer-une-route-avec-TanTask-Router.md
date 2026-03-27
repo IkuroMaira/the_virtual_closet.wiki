@@ -1,5 +1,5 @@
 # Créer une route avec TanTask Router
-Dans un projet la création d'une route passe par notre "module" (changer le terme pour celui qui est exacte) TanTask Router.
+Dans un projet la création d'une route passe par notre router TanTask Router (router React).
 
 ## Les fichiers et dossier à connaître:
 - `/routes`: notre dossier qui va regrouper tout ce qui concerne la gestion des routes de ne notre application. 
