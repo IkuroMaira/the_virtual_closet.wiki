@@ -284,7 +284,7 @@ class Tags(SQLModel, table=True):
 
 Le link_model=ClothesTagsLink dit à SQLModel d'utiliser la table de liaison pour résoudre la relation.
 
-## Opérations CRUD avec Session
+## Opérations CRUD avec Session (Repository)
 
 La Session est le lien entre Python et la base de données. Toutes les opérations passent par elle.
 
