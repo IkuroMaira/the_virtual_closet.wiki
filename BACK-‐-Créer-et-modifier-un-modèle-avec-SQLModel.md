@@ -95,7 +95,26 @@ class TagUpdate(SQLModel):
    color: str | None = None   # optionnel
    by_default: bool | None = None # optionnel
    user_id: int | None = None
+
+# Schéma de MISE À JOUR (PATCH /tags/{id}/update)
+class TagUpdate(SQLModel):
+   name: str | None = None    # tout est optionnel car on ne modifie peut-être qu'un seul champ
+   color: str | None = None   # optionnel
+   by_default: bool | None = None # optionnel
+   user_id: int | None = None
 ```
+
+### Quelle est la différence entre PUT et PATCH ?
+
+**PUT — Remplacement complet**
+PUT remplace toute la ressource. Si tu n'envoies pas un champ, il sera écrasé (souvent par null ou une valeur par défaut).
+
+**PATCH — Modification partielle**
+PATCH ne modifie que les champs explicitement envoyés. Les autres restent intacts.
+
+Dans SQLModel, la différence se traduit dans le schéma Pydantic utilisé:
+- PUT → tous les champs sont requis (pas de Optional)
+- PATCH → tous les champs sont optionnels (Optional[str] = None)
 
 **Pattern important : la séparation entrée / sortie**
 
@@ -111,9 +130,21 @@ Client -[TagUpdate]-> API <-[table Tags]- BDD
 
 ```
 # Extrait de tags_router.py
-@router.post("/tags/new_tag", response_model=TagPublic)
-async def create_tag(tag: TagCreate, session: Session = Depends(get_session)):
-return create_tag_in_db(tag, session)
+@router.post("/new_tag", response_model=TagPublic)
+def add_tag(tag: TagCreate, session: Session = Depends(get_session)):
+    """ 
+    Add a new tag
+    """
+    new_tag = tags_repository.add_tag(tag, session)
+    return new_tag
+
+@router.patch("/{tag_id}/update", response_model=TagPublic)
+def update_tag(tag_id: int, tag_updated: TagUpdate, session: Session = Depends(get_session)):
+    """  
+    Update a tag
+    """
+    updated_tag = tags_repository.update_tag(tag_id, tag_updated, session)
+    return updated_tag
 ```
 
 FastAPI utilise TagCreate pour valider la requête et TagPublic (via response_model) pour formater la réponse.
