@@ -1,4 +1,5 @@
-# Le Design pattern front basé sur les features
+# L'architecture front basée sur les features
+
 Notre architecture de projet est basée sur une conception qui priorise la feature. Ça s'appelle la Feature-Based Architecture (ou Feature-Sliced Design dans sa version plus formalisée).
 
 Le principe : au lieu d'organiser le code par type technique (tous les composants ensemble, tous les hooks ensemble, tous les services ensemble), on organise par domaine métier (tout ce qui concerne les produits ensemble, tout ce qui concerne les utilisateurs ensemble).
@@ -32,3 +33,5 @@ L'avantage : quand tu travailles sur une feature, tout est au même endroit. Tu 
 | views | Pages entières composées de components : ex. WardrobeView, ClothingDetail |
 
 Une view est ce qui correspond à une route — elle orchestre plusieurs components sans contenir de logique métier propre. Tes routes appellent une view, la view assemble des components.
+
+# Design Patterns présents
