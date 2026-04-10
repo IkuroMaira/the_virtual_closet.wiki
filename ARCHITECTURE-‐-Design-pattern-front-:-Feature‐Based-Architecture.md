@@ -22,7 +22,7 @@ src/
 
 L'avantage : quand tu travailles sur une feature, tout est au même endroit. Tu n'as pas à chercher dans 5 dossiers différents.
 
-## Distinction entre les dossiers:
+## Distinction entre les dossiers
 
 | Dossier | Rôle |
 | --- | --- |
