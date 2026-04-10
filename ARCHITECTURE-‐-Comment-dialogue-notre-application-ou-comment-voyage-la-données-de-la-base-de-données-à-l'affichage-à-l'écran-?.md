@@ -1,0 +1,1 @@
+<img width="1494" height="583" alt="Capture d’écran 2026-04-10 à 16 44 26" src="https://github.com/user-attachments/assets/97785eef-a927-4abb-bcca-dd1cfbeeab69" />
