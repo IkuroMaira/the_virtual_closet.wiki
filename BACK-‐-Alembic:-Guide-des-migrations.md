@@ -2,6 +2,19 @@
 
 Nous souhaitons rendre le changement des modèles plus simple. Alembic va aider à gérer toutes les modifications apportées aux classes des modèles sans avoir à supprimer la base de donnée. Alembic va générer un fichier de migration qui modifiera la base de données.
 
+## Comment fonctionne Alembic ?
+
+Alembic, c'est un outil de migration de base de données pour Python. Concrètement, il permet de faire évoluer la structure de ta base de données (ajouter une colonne, renommer une table, changer un type…) de manière contrôlée et réversible, sans perdre les données existantes.
+
+<img width="592" height="554" alt="Capture d’écran 2026-04-10 à 12 04 54" src="https://github.com/user-attachments/assets/ffbad460-8ce7-451d-896e-52a352e209c8" />
+
+- Étape 1 — Tu modifies un modèle SQLModel dans ton code Python (par exemple, tu ajoutes un champ email: str à Hero).
+- Étape 2 — Tu lances alembic revision --autogenerate. Alembic compare alors deux choses : ce que tes modèles Python décrivent (via les metadata) et l'état réel de ta base de données. Il détecte les différences.
+- Étape 3 — Il génère un fichier de migration dans le dossier versions/, avec deux fonctions : upgrade() (appliquer le changement) et downgrade() (annuler le changement). C'est un peu comme un commit git, mais pour ta base de données.
+- Étape 4 — Tu lances alembic upgrade head et Alembic exécute les commandes SQL nécessaires (ALTER TABLE, etc.) sur ta base. Si tu as fait une erreur, alembic downgrade te permet de revenir en arrière.
+
+En bas du schéma, tu vois la table alembic_version : c'est une petite table qu'Alembic crée automatiquement dans ta base pour se souvenir de quelle version de migration est actuellement appliquée. C'est grâce à ça qu'il sait où il en est.
+
 ## Pré-requis
 
   - Avoir le venv activé: source .venv/bin/activate
