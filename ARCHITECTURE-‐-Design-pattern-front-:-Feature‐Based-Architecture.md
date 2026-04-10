@@ -1,4 +1,4 @@
-# Le Design pattern basé sur les features
+# Le Design pattern front basé sur les features
 Notre architecture de projet est basée sur une conception qui priorise la feature. Ça s'appelle la Feature-Based Architecture (ou Feature-Sliced Design dans sa version plus formalisée).
 
 Le principe : au lieu d'organiser le code par type technique (tous les composants ensemble, tous les hooks ensemble, tous les services ensemble), on organise par domaine métier (tout ce qui concerne les produits ensemble, tout ce qui concerne les utilisateurs ensemble).
