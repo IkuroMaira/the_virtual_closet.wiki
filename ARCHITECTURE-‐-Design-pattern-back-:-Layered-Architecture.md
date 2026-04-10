@@ -15,8 +15,9 @@ Chaque couche a **une seule responsabilité** et ne connaît que la couche en de
 
 ## 1. Repository Pattern
 
+`clothes_repository.py`, `tags_repository.py`, `tags_clothes_repository.py`:
+
 ```python
-clothes_repository.py, tags_repository.py, tags_clothes_repository.py
 
 # Le router ne touche jamais la base de données directement
   def get_all_items(session: Session = Depends(get_session)):
