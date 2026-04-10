@@ -20,7 +20,7 @@ src/
   shared/       ← ce qui est commun à toutes les features
 ```
 
-L'avantage : quand tu travailles sur une feature, tout est au même endroit. Tu n'as pas à chercher dans 5 dossiers différents.
+L'avantage : quand tu travailles sur une feature, tout est au même endroit. Tu n'as pas à chercher dans 5 dossiers différents. On peut développer une feature sans toucher aux autres.
 
 ## Distinction entre les dossiers
 
