@@ -141,3 +141,12 @@ tags_clothes_router.py — ne fait que du HTTP :
 def assign_tag(item_id: int, tag_id: int, session = Depends(get_session)):
    return tags_clothes_service.add_tag_to_item(item_id, tag_id, 2, session)
 ```
+
+Résumé visuel
+
+| Responsabilité | Fichier | Questions à se poser |
+| --- | --- | --- |
+| HTTP | router.py | → Quel code HTTP retourner ? |
+| Règles métier | service.py | → La règle est-elle respectée ? |
+| Accès données | repository.py | → Comment lire/écrire en BDD ? |
+| Structure | models.py | → À quoi ressemble la donnée ? |
