@@ -24,4 +24,4 @@ Pour une meilleure passation des sujets et aussi comme aide mémoire.
 ### [Enum (TODO)](https://github.com/IkuroMaira/the_virtual_closet/wiki/WIP-%E2%80%90-ENUM)
 
 ## DEVOPS ET QUALITÉ
-### [Mettre en place Dependabot](https://github.com/IkuroMaira/the_virtual_closet/wiki/S%C3%89CURIT%C3%89-%E2%80%90-Configuration-de-D%C3%A9pendabot)
+### [Mettre en place Dependabot](https://github.com/IkuroMaira/the_virtual_closet/wiki/DEVOPS-ET-QUALIT%C3%89-%E2%80%90-Configuration-de-Dependabot)
