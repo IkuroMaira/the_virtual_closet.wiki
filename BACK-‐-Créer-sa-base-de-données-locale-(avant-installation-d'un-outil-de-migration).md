@@ -41,6 +41,14 @@ Supprimer les tables existantes
 psql -d virtual_closet -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public;"
 ```
 
+## Ajouter des données dans la base de données
+
+Pour ajouter des données développement dans la base de donnée. Après avoir lancer les commandes Alembic nécessaires, on va peupler la base de données avec des les fausses données d'un seed :
+```
+# dans le dossier server
+python seed.py
+```
+
 ## Architecture de connexion
 
 ```
