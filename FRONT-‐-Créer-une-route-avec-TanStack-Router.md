@@ -1,3 +1,17 @@
+# TanStack Router — comment ça marche ?
+
+TanStack Router est un routeur pour React (et Solid), créé par la même équipe que TanStack Query. Sa particularité : **type-safety de bout en bout** et une approche très intégrée à la gestion de données.
+
+## Ce qui le différencie de React Router
+
+- **100% typé**: les paths, params, search params et loaders sont inférés. Si tu fais une typo dans un lien ou un paramètre, TypeScript te le dit.
+- **File-based routing** (optionnel mais recommandé): la structure de tes fichiers définit tes routes, comme dans Next.js.
+- **Search params first-class*: les query strings (?filter=red&sort=date) sont validées, typées, et traitées comme un vrai état applicatif.
+- **Loaders intégrés*: chaque route peut charger ses données avant de s'afficher, et c'est pensé pour bien s'imbriquer avec TanStack Query.
+
+## Conventions de nommage:
+- 
+
 # Créer une route avec TanStack Router
 Dans un projet la création d'une route passe par notre router TanStack Router (router React).
 
