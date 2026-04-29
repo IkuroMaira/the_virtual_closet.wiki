@@ -9,10 +9,68 @@ TanStack Router est un routeur pour React (et Solid), créé par la même équip
 - **Search params first-class*: les query strings (?filter=red&sort=date) sont validées, typées, et traitées comme un vrai état applicatif.
 - **Loaders intégrés*: chaque route peut charger ses données avant de s'afficher, et c'est pensé pour bien s'imbriquer avec TanStack Query.
 
+## File-based routing dans notre projet
+
+Dans notre projet on `client/src/routes/clothes/$id.jsx`. C'est exactement la convention TanStack Router
+
+```
+
+src/routes/
+  ├── __root.jsx          → layout racine (toujours rendu)
+  ├── index.jsx           → route "/"
+  ├── clothes/
+  │   ├── index.jsx       → route "/clothes"
+  │   └── $id.jsx         → route "/clothes/:id"  (param dynamique)
+```
+
 ## Conventions de nommage:
 
-- `$id.jsx`  paramètre dynamique (équivalent [id] dans Next, :id dans React Router)
-- `layout.jsx`  layout pour un groupe de route
+- `$id.jsx` → paramètre dynamique (équivalent [id] dans Next, :id dans React Router)
+- `layout.jsx` → layout pour un groupe de route
+- `__root.jsx` → la racine de l'arbre
+- `index.jsx` → la route exacte du dossier
+- un fichier `routeTree.gen.ts` est généré automatiquement par la plugin Vite. On n'y touche pas à al main.
+
+## L'anatomie d'une route
+
+```
+import { createFileRoute } from '@tanstack/react-router'
+
+export const Route = createFileRoute('/clothes/$id')({
+    loader: ({ params }) => fetchClothing(params.id),
+    component: ClothingDetailView,
+})
+
+function ClothingDetailView() {
+    const { id } = Route.useParams()        // typé !
+    const data = Route.useLoaderData()      // typé !
+    return <div>...</div>
+}
+```
+
+Les méthodes clés :
+- Route.useParams() → params dynamiques de l'URL (ex: id)
+- Route.useSearch() → search params (?key=value)
+- Route.useLoaderData() → ce que loader a retourné
+- Route.useNavigate() → pour naviguer programmatiquement
+
+## Les loaders
+
+Un loader est appelé **avant** le rendu de la route. Il peut:
+- Faire des appels API
+- Précharger des données dans TanStack Query
+- Bloquer la navigation si la donnée n'est pas prête (ou la laisser passer dans fallback)
+
+```
+loader: ({ params, context }) => {
+   return context.queryClient.ensureQueryData({
+     queryKey: ['clothing', params.id],
+     queryFn: () => fetchClothing(params.id),
+   })
+}
+```
+
+`ensureQueryData` est l'intégration magique avec TanStack Query : si la donnée est déjà un cache, le loader retourne instantanément ; sinon, il fetch.
 
 # Créer une route avec TanStack Router
 Dans un projet la création d'une route passe par notre router TanStack Router (router React).
