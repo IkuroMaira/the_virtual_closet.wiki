@@ -10,7 +10,9 @@ TanStack Router est un routeur pour React (et Solid), créé par la même équip
 - **Loaders intégrés*: chaque route peut charger ses données avant de s'afficher, et c'est pensé pour bien s'imbriquer avec TanStack Query.
 
 ## Conventions de nommage:
-- 
+
+- `$id.jsx`  paramètre dynamique (équivalent [id] dans Next, :id dans React Router)
+- `layout.jsx`  layout pour un groupe de route
 
 # Créer une route avec TanStack Router
 Dans un projet la création d'une route passe par notre router TanStack Router (router React).
