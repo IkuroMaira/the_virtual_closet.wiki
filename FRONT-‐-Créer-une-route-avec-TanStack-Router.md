@@ -14,7 +14,6 @@ TanStack Router est un routeur pour React (et Solid), créé par la même équip
 Dans notre projet on `client/src/routes/clothes/$id.jsx`. C'est exactement la convention TanStack Router
 
 ```
-
 src/routes/
   ├── __root.jsx          → layout racine (toujours rendu)
   ├── index.jsx           → route "/"
@@ -71,6 +70,66 @@ loader: ({ params, context }) => {
 ```
 
 `ensureQueryData` est l'intégration magique avec TanStack Query : si la donnée est déjà un cache, le loader retourne instantanément ; sinon, il fetch.
+
+## Navigation typée
+
+```
+import { Link } from '@tanstack/react-router'
+
+<Link to="/clothes/$id" params={{ id: '42' }}>Voir</Link>
+```
+
+Si on écrit to="/cloths/$id" (typo), TypeScript râle. Si tu oublies params, idem. Pareil pour useNavigate():
+
+```
+const navigate = Route.useNavigate()
+navigate({ to: '/clothes/$id', params: { id: '42' } })
+```
+
+## Search params en tant qu'état
+
+C'est un des concepts les plus puissants. Au lieu de mettre des filtres dans useState, on les met dans L'URL:
+
+```
+export const Route = createFileRoute('/clothes/')({
+  validateSearch: (search) => ({
+    color: search.color as string | undefined,
+    sort: (search.sort as 'date' | 'name') ?? 'date',
+  }),
+  component: ClothesList,
+})
+
+function ClothesList() {
+  const { color, sort } = Route.useSearch()
+  // ...
+}
+```
+
+Avantages : URL partageable, retour arrière qui marche, état persisté au refresh.
+
+## Outlet et nested routes
+
+Comme React Router, les routes parentes ont un `<Outlet />` où les enfants s'affichent :
+
+```
+// __root.jsx
+function RootLayout() {
+  return (
+    <>
+       <Header />
+       <Outlet />   {/* La route active s'affiche ici */}
+    </>
+  )
+}
+```
+
+### Mental model
+
+Compare à React Router :
+- React Router → tu déclares des routes, tu charges les données dans les composants avec useEffect ou TanStack Query.
+- TanStack Router → la route est une unité de chargement de données + UI, typée, où l'URL (params + search) est le vrai état de la page.
+
+C'est très proche philosophiquement de Remix / Next App Router, mais en librairie pure côté client.
 
 # Créer une route avec TanStack Router
 Dans un projet la création d'une route passe par notre router TanStack Router (router React).
