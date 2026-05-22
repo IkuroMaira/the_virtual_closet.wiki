@@ -33,25 +33,6 @@ Un composant mélange logique et affichage. Tester le hook seul permet d'isoler 
 | **Vitest** | Framework de test — runner, assertions, mocks |
 | **React Testing Library** | `renderHook` pour tester les hooks React |
 
-### Installation
-
-```bash
-npm install -D vitest @testing-library/react
-```
-
-### Configuration Vitest (`vite.config.js`)
-
-```js
-export default defineConfig({
-  test: {
-    environment: 'jsdom',
-    globals: true,
-  },
-})
-```
-
-`jsdom` simule un environnement navigateur — nécessaire pour les hooks React.
-
 ---
 
 ## 3. Configurer QueryClient pour les tests
