@@ -26,3 +26,6 @@ Pour une meilleure passation des sujets et aussi comme aide mémoire.
 
 ## DEVOPS ET QUALITÉ
 ### [Mettre en place Dependabot](https://github.com/IkuroMaira/the_virtual_closet/wiki/DEVOPS-ET-QUALIT%C3%89-%E2%80%90-Configuration-de-Dependabot)
+### [Mettre en place la CI](https://github.com/IkuroMaira/the_virtual_closet/wiki/DEVOPS-ET-QUALIT%C3%89-%E2%80%90-CI-et-Qualit%C3%A9-du-Code)
+### [Gestion des dépendances avec Dependabot](https://github.com/IkuroMaira/the_virtual_closet/wiki/DEVOPS-ET-QUALIT%C3%89-%E2%80%90-Gestion-des-d%C3%A9pendances-avec-Dependabot)
+### [Comment déployer notre app ?](https://github.com/IkuroMaira/the_virtual_closet/wiki/DEVOPS-ET-QUALIT%C3%89--%E2%80%90-Comment-comment-d%C3%A9ployer-notre-app)
