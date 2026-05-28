@@ -187,6 +187,8 @@ setClothes(data)
 
 Le hook fait le pont entre le service API et les composants. Il gère le **state** React.
 
+Pour respecter le pattern du projet qui est: un hook React Query par opération (exemple: une opération = récupérer un item, ou une opération = créer un item).
+
 ### Exemple : `useClothes.js`
 
 ```jsx
