@@ -28,10 +28,12 @@ L'avantage : quand tu travailles sur une feature, tout est au même endroit. Tu 
 | Dossier | Rôle |
 | --- | --- |
 | components | Petits morceaux réutilisables : ClothingCard |
-| hooks | Logique métier extraite : useClothes |
-| ~~context~~ | ~~État partagé entre components : ClothesContext~~ |
+| hooks | Logique métier extraite : useClothes. Un hook React Query par opération |
 | views | Pages entières composées de components : ex. WardrobeView, ClothingDetail |
 
 Une view est ce qui correspond à une route — elle orchestre plusieurs components sans contenir de logique métier propre. Tes routes appellent une view, la view assemble des components.
 
 # Design Patterns présents
+
+## Hooks par opération
+Le pattern du projet (voir useClothes.js) est : un hook React Query par opération.
