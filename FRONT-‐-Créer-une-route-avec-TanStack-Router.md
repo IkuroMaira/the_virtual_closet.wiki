@@ -193,3 +193,68 @@ function ClothingDetail() {
   )
 }
 ```
+
+## Créer un lien vers une page
+
+Pour naviguer vers une page avec TanStack Router, on utilise le composant `<Link>` ou le hook `useNavigate`.
+
+Avec `<Link>`: 
+
+```
+import { Link } from '@tanstack/react-router'
+
+<Link to="clothes/new_clothing">
+   <Button className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 shadow-lg" variant="defaultBis">
+      <Plus />
+      <span className="hidden md:inline">Ajouter un vêtement</span>
+   </Button>
+</Link>
+```
+
+Version où on stylise `<Link>` directement:
+
+```
+import { Link } from '@tanstack/react-router'
+import { Button } from '@/components/ui/button'
+
+function MonComposant() {
+  return (
+    <Button asChild>
+      <Link to="/ma-page">Aller vers ma page</Link>
+    </Button>
+  )
+}
+```
+> `asChild` permet au Button de shadcn d'adopter le comportement du `<Link>` sans ajouter un élément HTML en trop.
+
+Avec useNavigate (quand la navigation est déclenchée par une logique). On utilise ce hook quand on veut naviguer après une action (ex: après avoir soumis un formulaire, ou selon une condition):
+
+```
+import { useNavigate } from '@tanstack/react-router'
+
+function MonComposant() {
+  const navigate = useNavigate()
+
+  function handleClick() {
+    // Tu peux mettre de la logique ici avant de naviguer
+    console.log("Action effectuée !")
+    navigate({ to: '/ma-page' })
+  }
+
+  return (
+    <button onClick={handleClick}>Aller vers ma page</button>
+  )
+}
+```
+
+Avec un id (avec une route dynamique):
+
+```
+// Avec <Link>
+<Link to="/vetements/$id" params={{ id: "42" }}>Voir le vêtement</Link>
+
+// Avec useNavigate
+navigate({ to: '/vetements/$id', params: { id: "42" } })
+```
+
+**En résumé:** on utilise `<Link>` par défaut, et `useNavigate` seulement quand tu as besoin de logique avant de rediriger.
