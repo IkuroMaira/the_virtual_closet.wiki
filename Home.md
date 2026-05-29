@@ -9,6 +9,7 @@ Pour une meilleure passation des sujets et aussi comme aide mémoire.
 ### [Mettre en place un composant avec Shadcn](https://github.com/IkuroMaira/the_virtual_closet/wiki/FRONT-%E2%80%90-(WIP)-Mettre-en-place-un-composant-avec-Shadcn)
 ### [Afficher les données du backend dans le front](https://github.com/IkuroMaira/the_virtual_closet/wiki/FRONT-%E2%80%90-Afficher-les-donn%C3%A9es-du-backend-dans-le-front)
 ### [Passer les données via TanStack Query](https://github.com/IkuroMaira/the_virtual_closet/wiki/FRONT-%E2%80%90-Passer-des-donn%C3%A9es-avec-TanStack-Query)
+### [WIP - Afficher les données du backend dans le front](https://github.com/IkuroMaira/the_virtual_closet/wiki/WIP-FRONT-%E2%80%90-Afficher-les-donn%C3%A9es-du-backend-dans-le-front)
 
 ## BACK-END
 ### [Créer sa base de données locale](https://github.com/IkuroMaira/the_virtual_closet/wiki/BACK-%E2%80%90-Cr%C3%A9er-sa-base-de-donn%C3%A9es-locale-(avant-installation-d'un-outil-de-migration))
