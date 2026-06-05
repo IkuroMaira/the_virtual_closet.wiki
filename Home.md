@@ -30,7 +30,7 @@ Pour une meilleure passation des sujets et aussi comme aide mémoire.
 
 ### [Services API dans React](https://github.com/IkuroMaira/the_virtual_closet/wiki/ARCHITECTURE-%E2%80%90-services-API-dans-React)
 ### [Design pattern front : Feature-Based Architecture](https://github.com/IkuroMaira/the_virtual_closet/wiki/ARCHITECTURE-%E2%80%90-Design-pattern-front-:-Feature%E2%80%90Based-Architecture)
-### [Design pattern front : Layered Architecture](https://github.com/IkuroMaira/the_virtual_closet/wiki/ARCHITECTURE-%E2%80%90-Design-pattern-back-:-Layered-Architecture)
+### [Design pattern back : Layered Architecture](https://github.com/IkuroMaira/the_virtual_closet/wiki/ARCHITECTURE-%E2%80%90-Design-pattern-back-:-Layered-Architecture)
 ### [Enum (TODO)](https://github.com/IkuroMaira/the_virtual_closet/wiki/WIP-%E2%80%90-ENUM)
 ### [WIP - Comment dialogue notre application](https://github.com/IkuroMaira/the_virtual_closet/wiki/ARCHITECTURE-%E2%80%90-Comment-dialogue-notre-application-ou-comment-voyage-la-donn%C3%A9es-de-la-base-de-donn%C3%A9es-%C3%A0-l'affichage-%C3%A0-l'%C3%A9cran-%3F)
 
