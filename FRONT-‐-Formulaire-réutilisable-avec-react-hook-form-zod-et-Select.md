@@ -219,12 +219,16 @@ def get_clothes_enums():
 const { data: enums } = useEnums()
 
 // Dans un Select :
-{enums?.CategoryEnum?.map(item =>
+{enums?.CategoryEnum?.slice().sort((a, b) => a.localeCompare(b, 'fr')).map(item =>
     <SelectItem key={item} value={item}>{item}</SelectItem>
 )}
 ```
 
 **`enums?.CategoryEnum?.map`** — le double `?.` est obligatoire : `enums` est `undefined` pendant le chargement, et `CategoryEnum` pourrait ne pas exister.
+
+**`.slice().sort((a, b) => a.localeCompare(b, 'fr'))`** — les enums arrivent dans l'ordre de déclaration Python, pas alphabétique. `.slice()` crée une copie avant de trier (`.sort()` mute le tableau original). `localeCompare` avec la locale `'fr'` gère correctement les accents (Élasthanne avant Laine, Été avant Hiver).
+
+> **Exception : `SizeEnum`** (XS, S, M, L, XL, XXL, 3XL, 4XL) a un ordre logique de taille, pas alphabétique — on ne le trie pas.
 
 ---
 
@@ -307,6 +311,7 @@ API POST /clothes/new_clothing
 - [ ] Utiliser `Controller` pour tous les composants Select custom
 - [ ] Utiliser `register` pour les inputs et textareas natifs
 - [ ] Chaîner `?.` sur les données de `useEnums` (double optional chaining)
+- [ ] Trier les options avec `.slice().sort((a, b) => a.localeCompare(b, 'fr'))` sauf si l'enum a un ordre logique (ex: tailles)
 - [ ] Ajouter `key={item}` sur chaque `SelectItem` généré par `.map()`
 - [ ] Écrire `handleFormSubmit()` pour filtrer les `""` avant l'appel API
 - [ ] Passer `onSubmit` et `clothingData` en props pour rendre le formulaire réutilisable
